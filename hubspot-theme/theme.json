@@ -1,0 +1,7 @@
+{
+  "label": "RevDesk CRM Support Hub",
+  "preview_path": "./templates/pages/home.html",
+  "screenshot_path": "./assets/images/theme-preview.png",
+  "enable_domain_stylesheets": false,
+  "is_available_for_new_content": true
+}

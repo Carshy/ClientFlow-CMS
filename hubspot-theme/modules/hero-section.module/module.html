@@ -1,0 +1,65 @@
+<section class="rev-hero">
+  <div class="rev-container rev-hero-grid">
+    <div>
+      <div class="rev-chip">
+        <span class="rev-dot"></span>
+        {{ module.eyebrow_text }}
+      </div>
+
+      <h1 class="rev-hero-title">
+        {{ module.heading }}
+      </h1>
+
+      <div class="rev-hero-text">
+        {{ module.description }}
+      </div>
+
+      <div class="rev-button-row">
+        {% set primary_href = module.primary_button_url.href || "#" %}
+        {% set secondary_href = module.secondary_button_url.href || "#" %}
+
+        <a href="{{ primary_href }}" class="rev-button-primary">
+          {{ module.primary_button_text }}
+        </a>
+
+        <a href="{{ secondary_href }}" class="rev-button-secondary">
+          {{ module.secondary_button_text }}
+        </a>
+      </div>
+    </div>
+
+    <div class="rev-card rev-preview-card">
+      <div class="rev-panel-dark" style="padding: 1.5rem;">
+        <p style="margin: 0; color: rgba(255,255,255,0.65); font-weight: 700;">
+          Today’s Pipeline
+        </p>
+
+        <h2 style="margin: 0.35rem 0 1.5rem; color: #ffffff; font-size: 1.75rem;">
+          Sales Control Center
+        </h2>
+
+        <div class="rev-grid-2">
+          <div class="rev-stat-card">
+            <p style="margin: 0; color: rgba(255,255,255,0.65);">New Leads</p>
+            <p style="margin: 0.5rem 0 0; color: #ffffff; font-size: 2rem; font-weight: 900;">128</p>
+          </div>
+
+          <div class="rev-stat-card">
+            <p style="margin: 0; color: rgba(255,255,255,0.65);">Open Tickets</p>
+            <p style="margin: 0.5rem 0 0; color: #ffffff; font-size: 2rem; font-weight: 900;">34</p>
+          </div>
+
+          <div class="rev-stat-card">
+            <p style="margin: 0; color: rgba(255,255,255,0.65);">Closed Deals</p>
+            <p style="margin: 0.5rem 0 0; color: #ffffff; font-size: 2rem; font-weight: 900;">$84K</p>
+          </div>
+
+          <div class="rev-stat-card">
+            <p style="margin: 0; color: rgba(255,255,255,0.65);">CSAT Score</p>
+            <p style="margin: 0.5rem 0 0; color: #ffffff; font-size: 2rem; font-weight: 900;">96%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

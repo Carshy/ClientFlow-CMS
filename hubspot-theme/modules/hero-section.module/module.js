@@ -1,0 +1,1 @@
+console.log("RevDesk hero module loaded");

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>RevDesk Revenue & Customer Operations Hub</title>
+
+  <meta
+    name="description"
+    content="RevDesk is an internal revenue and customer operations dashboard for sales teams, support teams, customer success teams, and managers."
+  />
+
+  <link rel="stylesheet" href="./assets/css/main.css" />
+  <script defer src="./assets/js/main.js"></script>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-[var(--color-border)] bg-white/90 backdrop-blur-xl">
+    <nav class="container-custom flex h-20 items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3" aria-label="RevDesk Home">
+        <span class="theme-logo-badge flex h-11 w-11 items-center justify-center text-lg font-black">
+          R
+        </span>
+
+        <span>
+          <span class="block text-lg font-black tracking-tight text-[var(--color-text)]">RevDesk</span>
+          <span class="block text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
+            Revenue Ops
+          </span>
+        </span>
+      </a>
+
+      <button
+        id="mobileMenuButton"
+        class="inline-flex rounded-xl border border-[var(--color-border)] p-3 text-[var(--color-text)] md:hidden"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <div class="hidden items-center gap-8 md:flex">
+        <a href="index.html" class="theme-link-active text-sm">Home</a>
+        <a href="sales.html" class="theme-link text-sm font-semibold">Sales Dashboard</a>
+        <a href="support.html" class="theme-link text-sm font-semibold">Support Desk</a>
+        <a href="hubspot.html" class="theme-link text-sm font-semibold">HubSpot</a>
+        <a href="#lead-form" class="btn-primary">Request Demo</a>
+      </div>
+    </nav>
+
+    <div id="mobileMenu" class="hidden border-t border-[var(--color-border)] bg-white md:hidden">
+      <div class="container-custom grid gap-3 py-5">
+        <a
+          href="index.html"
+          class="rounded-xl bg-[var(--color-accent-soft)] px-4 py-3 text-sm font-bold text-[var(--color-accent-hover)]"
+        >
+          Home
+        </a>
+
+        <a
+          href="sales.html"
+          class="rounded-xl px-4 py-3 text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-muted)]"
+        >
+          Sales Dashboard
+        </a>
+
+        <a
+          href="support.html"
+          class="rounded-xl px-4 py-3 text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-muted)]"
+        >
+          Support Desk
+        </a>
+
+        <a
+          href="hubspot.html"
+          class="rounded-xl px-4 py-3 text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-muted)]"
+        >
+          HubSpot
+        </a>
+
+        <a href="#lead-form" class="btn-primary w-full">Request Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-white">
+      <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(87,184,129,0.16),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(23,56,77,0.10),_transparent_34%)]"></div>
+
+      <div class="container-custom grid min-h-[calc(100vh-80px)] items-center gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
+          <div class="theme-chip mb-6">
+            <span class="h-2 w-2 rounded-full bg-[var(--color-accent)]"></span>
+            Internal sales, support, and customer operations platform
+          </div>
+
+          <h1 class="max-w-4xl text-5xl font-black leading-[1.02] tracking-tight text-[var(--color-text)] sm:text-6xl lg:text-7xl">
+            One internal dashboard for sales follow-up, support tickets, and customer risk.
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-[var(--color-text-muted)]">
+            RevDesk helps growing businesses manage website leads, sales opportunities, customer issues,
+            account priority, SLA risk, and customer handoffs from one connected operations dashboard.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="sales.html" class="btn-primary">View Sales Operations</a>
+            <a href="support.html" class="btn-secondary">View Customer Support</a>
+          </div>
+
+          <div class="mt-10 grid max-w-xl grid-cols-3 gap-4">
+            <div>
+              <p class="text-3xl font-black text-[var(--color-text)]">42%</p>
+              <p class="mt-1 text-sm font-medium text-[var(--color-text-muted)]">
+                Faster lead response
+              </p>
+            </div>
+
+            <div>
+              <p class="text-3xl font-black text-[var(--color-text)]">31%</p>
+              <p class="mt-1 text-sm font-medium text-[var(--color-text-muted)]">
+                Fewer missed follow-ups
+              </p>
+            </div>
+
+            <div>
+              <p class="text-3xl font-black text-[var(--color-text)]">4</p>
+              <p class="mt-1 text-sm font-medium text-[var(--color-text-muted)]">
+                SLA risks flagged today
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Preview Card -->
+        <div class="card-soft p-4 sm:p-6">
+          <div class="panel-dark p-5">
+            <div class="mb-6 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold text-white/60">Today’s Business View</p>
+                <h2 class="mt-1 text-2xl font-black text-white">Operations Control Center</h2>
+              </div>
+
+              <span class="badge-success">
+                Live
+              </span>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl bg-white/10 p-4">
+                <p class="text-sm text-white/60">New Leads</p>
+                <p class="mt-2 text-3xl font-black text-white">128</p>
+                <p class="mt-1 text-xs font-semibold text-white/50">Website + campaigns</p>
+              </div>
+
+              <div class="rounded-2xl bg-white/10 p-4">
+                <p class="text-sm text-white/60">Open Tickets</p>
+                <p class="mt-2 text-3xl font-black text-white">34</p>
+                <p class="mt-1 text-xs font-semibold text-white/50">Support queue</p>
+              </div>
+
+              <div class="rounded-2xl bg-white/10 p-4">
+                <p class="text-sm text-white/60">Pipeline Value</p>
+                <p class="mt-2 text-3xl font-black text-white">$84K</p>
+                <p class="mt-1 text-xs font-semibold text-white/50">Active opportunities</p>
+              </div>
+
+              <div class="rounded-2xl bg-white/10 p-4">
+                <p class="text-sm text-white/60">Customer Health</p>
+                <p class="mt-2 text-3xl font-black text-white">96%</p>
+                <p class="mt-1 text-xs font-semibold text-white/50">CSAT trend</p>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-2xl bg-white p-4 text-[var(--color-text)]">
+              <div class="mb-4 flex items-center justify-between">
+                <p class="text-sm font-black">Business Alerts</p>
+                <p class="text-xs font-bold text-[var(--color-accent-hover)]">Manager view</p>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex items-center justify-between rounded-xl bg-[var(--color-surface-muted)] p-3">
+                  <div>
+                    <p class="text-sm font-bold">High-value lead needs follow-up</p>
+                    <p class="text-xs text-[var(--color-text-muted)]">
+                      BrightPath Logistics · $12,500 deal
+                    </p>
+                  </div>
+
+                  <span class="badge-danger">
+                    Urgent
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between rounded-xl bg-[var(--color-surface-muted)] p-3">
+                  <div>
+                    <p class="text-sm font-bold">Enterprise account has SLA risk</p>
+                    <p class="text-xs text-[var(--color-text-muted)]">
+                      UrbanCart Retail · checkout issue
+                    </p>
+                  </div>
+
+                  <span class="badge-danger">
+                    Risk
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between rounded-xl bg-[var(--color-surface-muted)] p-3">
+                  <div>
+                    <p class="text-sm font-bold">Customer handoff ready</p>
+                    <p class="text-xs text-[var(--color-text-muted)]">
+                      Edulink Systems · closed won
+                    </p>
+                  </div>
+
+                  <span class="badge-success">
+                    Success
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Business Teams Strip -->
+    <section class="border-y border-[var(--color-border)] bg-[var(--color-app-bg)] py-8">
+      <div class="container-custom">
+        <p class="text-center text-sm font-bold uppercase tracking-[0.25em] text-[var(--color-text-muted)]">
+          Built for real internal business workflows
+        </p>
+
+        <div class="mt-6 grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
+          <div class="rounded-2xl bg-white px-5 py-4 text-sm font-black text-[var(--color-text-muted)] shadow-sm">
+            Sales Reps
+          </div>
+
+          <div class="rounded-2xl bg-white px-5 py-4 text-sm font-black text-[var(--color-text-muted)] shadow-sm">
+            Support Agents
+          </div>
+
+          <div class="rounded-2xl bg-white px-5 py-4 text-sm font-black text-[var(--color-text-muted)] shadow-sm">
+            Customer Success
+          </div>
+
+          <div class="rounded-2xl bg-white px-5 py-4 text-sm font-black text-[var(--color-text-muted)] shadow-sm">
+            Managers
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Scenarios -->
+    <section class="section-padding bg-white">
+      <div class="container-custom">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="theme-chip">
+            Real-world business scenarios
+          </span>
+
+          <h2 class="mt-5 text-4xl font-black tracking-tight text-[var(--color-text)] sm:text-5xl">
+            Built around the problems growing businesses face every day.
+          </h2>
+
+          <p class="mt-5 text-lg leading-8 text-[var(--color-text-muted)]">
+            RevDesk connects sales, support, and customer success activity so internal teams can reduce missed
+            opportunities, respond faster, and protect important customer relationships.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-2">
+          <!-- Sales Team Card -->
+          <article class="card-soft overflow-hidden">
+            <div class="border-b border-[var(--color-border)] bg-[linear-gradient(135deg,var(--color-accent)_0%,var(--color-sidebar)_100%)] p-8 text-white">
+              <p class="text-sm font-bold uppercase tracking-[0.22em] text-white/75">Sales scenario</p>
+              <h3 class="mt-3 text-3xl font-black">A new website lead requests a demo.</h3>
+
+              <p class="mt-4 leading-7 text-white/80">
+                The lead is captured through a HubSpot form, assigned to a sales rep, given an urgency level,
+                and tracked through the pipeline with clear next actions.
+              </p>
+            </div>
+
+            <div class="grid gap-4 p-8">
+              <div class="flex gap-4 rounded-2xl bg-[var(--color-surface-muted)] p-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-accent-soft)] font-black text-[var(--color-accent-hover)]">
+                  1
+                </span>
+
+                <div>
+                  <h4 class="font-black text-[var(--color-text)]">Lead captured from HubSpot</h4>
+                  <p class="mt-1 text-sm leading-6 text-[var(--color-text-muted)]">
+                    Website form submissions become internal sales opportunities with source tracking.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 rounded-2xl bg-[var(--color-surface-muted)] p-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-accent-soft)] font-black text-[var(--color-accent-hover)]">
+                  2
+                </span>
+
+                <div>
+                  <h4 class="font-black text-[var(--color-text)]">Sales rep gets a clear next action</h4>
+                  <p class="mt-1 text-sm leading-6 text-[var(--color-text-muted)]">
+                    Reps see who to call, why the lead matters, and what business value is at stake.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 rounded-2xl bg-[var(--color-surface-muted)] p-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-accent-soft)] font-black text-[var(--color-accent-hover)]">
+                  3
+                </span>
+
+                <div>
+                  <h4 class="font-black text-[var(--color-text)]">Manager sees pipeline impact</h4>
+                  <p class="mt-1 text-sm leading-6 text-[var(--color-text-muted)]">
+                    Managers can monitor pipeline value, missed follow-ups, and lead source performance.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Support Team Card -->
+          <article class="card-soft overflow-hidden">
+            <div class="border-b border-[var(--color-border)] bg-[linear-gradient(135deg,var(--color-sidebar)_0%,var(--color-sidebar-dark)_100%)] p-8 text-white">
+              <p class="text-sm font-bold uppercase tracking-[0.22em] text-white/60">Support scenario</p>
+              <h3 class="mt-3 text-3xl font-black">An enterprise customer reports a critical issue.</h3>
+
+              <p class="mt-4 leading-7 text-white/70">
+                The ticket is flagged by priority, customer tier, account value, assigned agent, and SLA risk
+                so support teams know what to handle first.
+              </p>
+            </div>
+
+            <div class="grid gap-4 p-8">
+              <div class="flex gap-4 rounded-2xl bg-[var(--color-surface-muted)] p-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[rgba(23,56,77,0.1)] font-black text-[var(--color-sidebar)]">
+                  1
+                </span>
+
+                <div>
+                  <h4 class="font-black text-[var(--color-text)]">Priority and SLA risk are visible</h4>
+                  <p class="mt-1 text-sm leading-6 text-[var(--color-text-muted)]">
+                    High-risk tickets are not buried under normal support requests.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 rounded-2xl bg-[var(--color-surface-muted)] p-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[rgba(23,56,77,0.1)] font-black text-[var(--color-sidebar)]">
+                  2
+                </span>
+
+                <div>
+                  <h4 class="font-black text-[var(--color-text)]">Customer value guides escalation</h4>
+                  <p class="mt-1 text-sm leading-6 text-[var(--color-text-muted)]">
+                    Support can prioritize enterprise customers and accounts with revenue impact.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 rounded-2xl bg-[var(--color-surface-muted)] p-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[rgba(23,56,77,0.1)] font-black text-[var(--color-sidebar)]">
+                  3
+                </span>
+
+                <div>
+                  <h4 class="font-black text-[var(--color-text)]">Customer success sees retention risk</h4>
+                  <p class="mt-1 text-sm leading-6 text-[var(--color-text-muted)]">
+                    Repeated issues become signals for churn prevention and customer success follow-up.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operational Impact Cards -->
+    <section class="section-padding bg-[var(--color-app-bg)]">
+      <div class="container-custom">
+        <div class="max-w-2xl">
+          <span class="theme-chip">
+            Business functionality
+          </span>
+
+          <h2 class="mt-5 text-4xl font-black tracking-tight text-[var(--color-text)] sm:text-5xl">
+            Frontend features tied directly to business impact.
+          </h2>
+
+          <p class="mt-5 text-lg leading-8 text-[var(--color-text-muted)]">
+            Each interface element is designed to help teams make better decisions, not just look attractive.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="card-soft p-6 transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="icon-tile-green flex h-12 w-12 text-xl">📈</div>
+            <h3 class="mt-5 text-xl font-black text-[var(--color-text)]">Pipeline Visibility</h3>
+            <p class="mt-3 leading-7 text-[var(--color-text-muted)]">
+              Managers can see active opportunities, stage movement, revenue value, and follow-up risk.
+            </p>
+          </article>
+
+          <article class="card-soft p-6 transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="icon-tile-navy flex h-12 w-12 text-xl">⏱</div>
+            <h3 class="mt-5 text-xl font-black text-[var(--color-text)]">Faster Response</h3>
+            <p class="mt-3 leading-7 text-[var(--color-text-muted)]">
+              Sales reps and support agents can identify urgent leads and critical customer issues quickly.
+            </p>
+          </article>
+
+          <article class="card-soft p-6 transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="icon-tile-green flex h-12 w-12 text-xl">🧩</div>
+            <h3 class="mt-5 text-xl font-black text-[var(--color-text)]">HubSpot Workflow</h3>
+            <p class="mt-3 leading-7 text-[var(--color-text-muted)]">
+              Website forms can feed CRM contacts, deal pipelines, customer tasks, and support tickets.
+            </p>
+          </article>
+
+          <article class="card-soft p-6 transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="icon-tile-navy flex h-12 w-12 text-xl">🛡</div>
+            <h3 class="mt-5 text-xl font-black text-[var(--color-text)]">SLA Risk Tracking</h3>
+            <p class="mt-3 leading-7 text-[var(--color-text-muted)]">
+              High-priority support issues can be flagged before they become customer dissatisfaction.
+            </p>
+          </article>
+
+          <article class="card-soft p-6 transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="icon-tile-green flex h-12 w-12 text-xl">🤝</div>
+            <h3 class="mt-5 text-xl font-black text-[var(--color-text)]">Sales-Support Handoff</h3>
+            <p class="mt-3 leading-7 text-[var(--color-text-muted)]">
+              Customer context moves from sales to support so teams do not operate in separate silos.
+            </p>
+          </article>
+
+          <article class="card-soft p-6 transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="icon-tile-navy flex h-12 w-12 text-xl">📊</div>
+            <h3 class="mt-5 text-xl font-black text-[var(--color-text)]">Manager Decisions</h3>
+            <p class="mt-3 leading-7 text-[var(--color-text-muted)]">
+              Leadership can identify bottlenecks, assign resources, and protect key accounts.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HubSpot Lead Form Section -->
+    <section id="lead-form" class="section-padding bg-white">
+      <div class="container-custom grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <span class="theme-chip">
+            HubSpot-connected lead intake
+          </span>
+
+          <h2 class="mt-5 text-4xl font-black tracking-tight text-[var(--color-text)] sm:text-5xl">
+            Convert website interest into internal sales action.
+          </h2>
+
+          <p class="mt-5 text-lg leading-8 text-[var(--color-text-muted)]">
+            This lead intake section represents how a HubSpot form can capture qualified prospects and pass them
+            into an internal sales workflow with urgency, source, segment, and next action.
+          </p>
+
+          <div class="mt-8 grid gap-4">
+            <div class="flex gap-4">
+              <span class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] text-sm font-black text-white">
+                ✓
+              </span>
+
+              <p class="leading-7 text-[var(--color-text-muted)]">
+                Capture lead details such as name, email, company, team size, and business need.
+              </p>
+            </div>
+
+            <div class="flex gap-4">
+              <span class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] text-sm font-black text-white">
+                ✓
+              </span>
+
+              <p class="leading-7 text-[var(--color-text-muted)]">
+                Route qualified leads into a sales pipeline with clear follow-up ownership.
+              </p>
+            </div>
+
+            <div class="flex gap-4">
+              <span class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] text-sm font-black text-white">
+                ✓
+              </span>
+
+              <p class="leading-7 text-[var(--color-text-muted)]">
+                Give managers visibility into source quality, urgency, and expected revenue impact.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-soft p-6 sm:p-8">
+          <div class="mb-6">
+            <p class="text-sm font-black uppercase tracking-[0.22em] text-[var(--color-accent-hover)]">
+              Lead intake
+            </p>
+
+            <h3 class="mt-2 text-2xl font-black text-[var(--color-text)]">
+              Request a revenue operations demo
+            </h3>
+
+            <p class="mt-2 text-sm leading-6 text-[var(--color-text-muted)]">
+              Demo form for portfolio use. In a real business setup, this would submit to HubSpot and create a contact, deal, or sales task.
+            </p>
+          </div>
+
+          <form id="demoLeadForm" class="grid gap-4">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class="grid gap-2">
+                <span class="text-sm font-bold text-[var(--color-text)]">Full name</span>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Jane Smith"
+                  class="theme-input"
+                />
+              </label>
+
+              <label class="grid gap-2">
+                <span class="text-sm font-bold text-[var(--color-text)]">Work email</span>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="jane@company.com"
+                  class="theme-input"
+                />
+              </label>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class="grid gap-2">
+                <span class="text-sm font-bold text-[var(--color-text)]">Company</span>
+                <input
+                  type="text"
+                  name="company"
+                  placeholder="BrightTech Ltd"
+                  class="theme-input"
+                />
+              </label>
+
+              <label class="grid gap-2">
+                <span class="text-sm font-bold text-[var(--color-text)]">Team size</span>
+                <select
+                  name="team_size"
+                  class="theme-input"
+                >
+                  <option>1-10</option>
+                  <option>11-50</option>
+                  <option>51-200</option>
+                  <option>200+</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="grid gap-2">
+              <span class="text-sm font-bold text-[var(--color-text)]">Business challenge</span>
+              <textarea
+                name="message"
+                rows="4"
+                placeholder="We need to improve lead follow-up, support visibility, and customer retention..."
+                class="theme-input resize-none"
+              ></textarea>
+            </label>
+
+            <button type="submit" class="btn-primary w-full">
+              Submit Lead Request
+            </button>
+
+            <p
+              id="formSuccessMessage"
+              class="hidden rounded-2xl bg-[var(--color-accent-soft)] p-4 text-sm font-bold text-[var(--color-accent-hover)]"
+            >
+              Lead request captured successfully. In a real HubSpot workflow, this would create a contact and sales follow-up task.
+            </p>
+          </form>
+
+          <div class="mt-6 rounded-2xl bg-[var(--color-surface-muted)] p-4">
+            <p class="text-xs font-black uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
+              HubSpot business workflow placeholder
+            </p>
+
+            <pre class="mt-3 overflow-x-auto rounded-xl bg-[var(--color-sidebar-dark)] p-4 text-xs text-slate-200"><code>Website Form → HubSpot Contact
+Qualified Lead → Deal Pipeline
+Assigned Rep → Follow-up Task
+Manager Dashboard → Business Visibility</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding bg-[var(--color-sidebar-dark)] text-white">
+      <div class="container-custom">
+        <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+          <div>
+            <span class="theme-chip">
+              Business outcome storytelling
+            </span>
+
+            <h2 class="mt-5 text-4xl font-black tracking-tight sm:text-5xl">
+              A frontend project built around measurable operational impact.
+            </h2>
+
+            <p class="mt-5 text-lg leading-8 text-white/70">
+              This project demonstrates how frontend interfaces help sales, support, and management teams
+              work with better visibility and faster decision-making.
+            </p>
+          </div>
+
+          <div class="grid gap-6 sm:grid-cols-2">
+            <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+              <p class="leading-7 text-white/75">
+                “Sales teams can immediately see which leads need follow-up, where pipeline value is sitting,
+                and which opportunities may be lost without quick action.”
+              </p>
+
+              <div class="mt-6">
+                <p class="font-black">Sales Operations Manager</p>
+                <p class="text-sm text-white/45">Internal revenue team use case</p>
+              </div>
+            </article>
+
+            <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+              <p class="leading-7 text-white/75">
+                “Support teams can prioritize enterprise issues, monitor SLA risk, and help customer success
+                prevent churn before it becomes a business loss.”
+              </p>
+
+              <div class="mt-6">
+                <p class="font-black">Customer Success Lead</p>
+                <p class="text-sm text-white/45">Customer management use case</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section-padding bg-white">
+      <div class="container-custom">
+        <div class="overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,var(--color-accent)_0%,var(--color-sidebar)_55%,var(--color-sidebar-dark)_100%)] p-8 text-white sm:p-12 lg:p-16">
+          <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div>
+              <p class="text-sm font-black uppercase tracking-[0.25em] text-white/70">
+                Explore business workflows
+              </p>
+
+              <h2 class="mt-4 text-4xl font-black tracking-tight sm:text-5xl">
+                See how RevDesk supports internal sales and customer teams.
+              </h2>
+
+              <p class="mt-5 max-w-2xl text-lg leading-8 text-white/75">
+                The sales dashboard demonstrates lead ownership and pipeline visibility. The support dashboard
+                demonstrates customer issue management, SLA risk, and account priority.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row lg:justify-end">
+              <a
+                href="sales.html"
+                class="rounded-2xl bg-white px-5 py-3 text-center text-sm font-black text-[var(--color-sidebar)] transition hover:bg-[var(--color-accent-soft)]"
+              >
+                Sales Operations
+              </a>
+
+              <a
+                href="support.html"
+                class="rounded-2xl border border-white/30 px-5 py-3 text-center text-sm font-black text-white transition hover:bg-white/10"
+              >
+                Customer Support
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--color-border)] bg-[var(--color-app-bg)]">
+    <div class="container-custom grid gap-8 py-10 md:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr]">
+      <div>
+        <a href="index.html" class="flex items-center gap-3">
+          <span class="theme-logo-badge flex h-11 w-11 items-center justify-center text-lg font-black">
+            R
+          </span>
+
+          <span>
+            <span class="block text-lg font-black tracking-tight text-[var(--color-text)]">RevDesk</span>
+            <span class="block text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
+              Revenue Ops
+            </span>
+          </span>
+        </a>
+
+        <p class="mt-4 max-w-sm leading-7 text-[var(--color-text-muted)]">
+          Internal revenue and customer operations dashboard for sales follow-up, support management, and customer visibility.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-black text-[var(--color-text)]">Workflows</h3>
+
+        <div class="mt-4 grid gap-3 text-sm font-semibold text-[var(--color-text-muted)]">
+          <a href="index.html" class="hover:text-[var(--color-accent-hover)]">Overview</a>
+          <a href="sales.html" class="hover:text-[var(--color-accent-hover)]">Sales Operations</a>
+          <a href="support.html" class="hover:text-[var(--color-accent-hover)]">Customer Support</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-black text-[var(--color-text)]">Business Impact</h3>
+
+        <div class="mt-4 grid gap-3 text-sm font-semibold text-[var(--color-text-muted)]">
+          <span>Faster follow-up</span>
+          <span>Lower SLA risk</span>
+          <span>Better visibility</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-black text-[var(--color-text)]">CRM Layer</h3>
+
+        <div class="mt-4 grid gap-3 text-sm font-semibold text-[var(--color-text-muted)]">
+          <span>HubSpot Forms</span>
+          <span>Deal Pipeline</span>
+          <span>Support Tickets</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-[var(--color-border)] py-5">
+      <div class="container-custom flex flex-col gap-3 text-sm font-semibold text-[var(--color-text-muted)] sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 RevDesk Revenue & Customer Operations Hub. Portfolio project.</p>
+        <p>Built around real sales and customer management workflows.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

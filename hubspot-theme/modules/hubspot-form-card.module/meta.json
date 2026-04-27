@@ -1,0 +1,6 @@
+{
+  "label": "RevDesk HubSpot Form Card",
+  "host_template_types": ["PAGE"],
+  "is_available_for_new_content": true,
+  "global": false
+}

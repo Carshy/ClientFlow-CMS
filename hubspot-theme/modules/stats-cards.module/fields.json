@@ -1,0 +1,50 @@
+[
+  {
+    "label": "Section Label",
+    "name": "section_label",
+    "type": "text",
+    "default": "Business performance snapshot"
+  },
+  {
+    "label": "Heading",
+    "name": "heading",
+    "type": "text",
+    "default": "Metrics sales and support teams care about."
+  },
+  {
+    "label": "First Stat Label",
+    "name": "stat_one_label",
+    "type": "text",
+    "default": "Faster lead response"
+  },
+  {
+    "label": "First Stat Value",
+    "name": "stat_one_value",
+    "type": "text",
+    "default": "42%"
+  },
+  {
+    "label": "Second Stat Label",
+    "name": "stat_two_label",
+    "type": "text",
+    "default": "Tickets organized"
+  },
+  {
+    "label": "Second Stat Value",
+    "name": "stat_two_value",
+    "type": "text",
+    "default": "3.2k"
+  },
+  {
+    "label": "Third Stat Label",
+    "name": "stat_three_label",
+    "type": "text",
+    "default": "Higher conversion"
+  },
+  {
+    "label": "Third Stat Value",
+    "name": "stat_three_value",
+    "type": "text",
+    "default": "18%"
+  }
+]

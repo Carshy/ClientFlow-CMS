@@ -1,0 +1,87 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: false
+  label: RevDesk Base Layout
+-->
+
+<!doctype html>
+<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+  <head>
+    <meta charset="utf-8">
+
+    {% if page_meta.html_title %}
+      <title>{{ page_meta.html_title }}</title>
+    {% else %}
+      <title>RevDesk CRM Support Hub</title>
+    {% endif %}
+
+    {% if site_settings.favicon_src %}
+      <link rel="shortcut icon" href="{{ site_settings.favicon_src }}" />
+    {% endif %}
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {{ standard_header_includes }}
+
+    <link rel="stylesheet" href="{{ get_asset_url('../../assets/css/main.css') }}">
+  </head>
+
+  <body>
+    <header class="rev-header">
+      <div class="rev-container rev-header-inner">
+        <a href="/" class="rev-logo" aria-label="RevDesk Home">
+          <span class="rev-logo-mark">R</span>
+
+          <span>
+            <span style="display:block; color: var(--color-text);">RevDesk</span>
+            <span style="display:block; color: var(--color-text-muted); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;">
+              CRM + Support
+            </span>
+          </span>
+        </a>
+
+        <nav class="rev-nav" aria-label="Primary navigation">
+          <a href="/">Home</a>
+          <a href="/sales">Sales Dashboard</a>
+          <a href="/support">Support Desk</a>
+          <a href="/hubspot">HubSpot</a>
+          <a href="#lead-form" class="rev-button-primary">Book Demo</a>
+        </nav>
+
+        <button
+          data-rev-mobile-toggle
+          class="rev-button-secondary"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          style="padding: 0.65rem 0.9rem;"
+        >
+          ☰
+        </button>
+      </div>
+
+      <div data-rev-mobile-menu hidden>
+        <div class="rev-container" style="display: grid; gap: 0.75rem; padding-bottom: 1rem;">
+          <a href="/">Home</a>
+          <a href="/sales">Sales Dashboard</a>
+          <a href="/support">Support Desk</a>
+          <a href="/hubspot">HubSpot</a>
+        </div>
+      </div>
+    </header>
+
+    {% block body %}
+    {% endblock body %}
+
+    <footer class="rev-footer">
+      <div class="rev-container">
+        <p style="margin: 0; font-weight: 700;">
+          © {{ local_dt|datetimeformat('%Y') }} RevDesk CRM & Support Hub. Portfolio theme.
+        </p>
+      </div>
+    </footer>
+
+    {{ standard_footer_includes }}
+
+    <script src="{{ get_asset_url('../../assets/js/main.js') }}"></script>
+  </body>
+</html>

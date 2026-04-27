@@ -1,0 +1,52 @@
+[
+  {
+    "label": "Eyebrow Text",
+    "name": "eyebrow_text",
+    "type": "text",
+    "default": "HubSpot-ready frontend portfolio project"
+  },
+  {
+    "label": "Heading",
+    "name": "heading",
+    "type": "text",
+    "default": "A smarter sales and support experience for growing teams."
+  },
+  {
+    "label": "Description",
+    "name": "description",
+    "type": "richtext",
+    "default": "<p>RevDesk is a modern frontend project built to showcase landing pages, CRM dashboards, support workflows, reusable components, JavaScript interactivity, and HubSpot-ready structure.</p>"
+  },
+  {
+    "label": "Primary Button Text",
+    "name": "primary_button_text",
+    "type": "text",
+    "default": "View Sales Dashboard"
+  },
+  {
+    "label": "Primary Button URL",
+    "name": "primary_button_url",
+    "type": "url",
+    "default": {
+      "content_id": null,
+      "href": "/sales",
+      "type": "EXTERNAL"
+    }
+  },
+  {
+    "label": "Secondary Button Text",
+    "name": "secondary_button_text",
+    "type": "text",
+    "default": "Explore Support Desk"
+  },
+  {
+    "label": "Secondary Button URL",
+    "name": "secondary_button_url",
+    "type": "url",
+    "default": {
+      "content_id": null,
+      "href": "/support",
+      "type": "EXTERNAL"
+    }
+  }
+]

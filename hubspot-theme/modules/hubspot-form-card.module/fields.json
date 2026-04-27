@@ -1,0 +1,32 @@
+[
+  {
+    "label": "Section Label",
+    "name": "section_label",
+    "type": "text",
+    "default": "HubSpot-ready lead capture"
+  },
+  {
+    "label": "Heading",
+    "name": "heading",
+    "type": "text",
+    "default": "Turn visitors into qualified leads."
+  },
+  {
+    "label": "Description",
+    "name": "description",
+    "type": "richtext",
+    "default": "<p>This section is designed to connect a website form to HubSpot CRM so sales teams can follow up with new leads.</p>"
+  },
+  {
+    "label": "Form Title",
+    "name": "form_title",
+    "type": "text",
+    "default": "Request a RevDesk consultation"
+  },
+  {
+    "label": "Form Helper Text",
+    "name": "form_helper_text",
+    "type": "text",
+    "default": "Replace this placeholder with the real HubSpot form field snippet."
+  }
+]

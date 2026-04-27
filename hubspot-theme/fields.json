@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Primary Accent Color",
+    "name": "primary_accent_color",
+    "type": "color",
+    "default": {
+      "color": "#57B881",
+      "opacity": 100
+    }
+  },
+  {
+    "label": "Dark Sidebar Color",
+    "name": "dark_sidebar_color",
+    "type": "color",
+    "default": {
+      "color": "#17384D",
+      "opacity": 100
+    }
+  },
+  {
+    "label": "Page Background Color",
+    "name": "page_background_color",
+    "type": "color",
+    "default": {
+      "color": "#F3F5F7",
+      "opacity": 100
+    }
+  },
+  {
+    "label": "Text Color",
+    "name": "text_color",
+    "type": "color",
+    "default": {
+      "color": "#253746",
+      "opacity": 100
+    }
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "name": "revdesk-crm-support-hub",
+  "version": "1.0.0",
+  "description": "A frontend portfolio project for sales teams and customer support teams using HTML, Tailwind CSS, JavaScript, and HubSpot-ready architecture.",
+  "main": "index.js",
+  "scripts": {
+    "tw:watch": "npx @tailwindcss/cli -i ./src/input.css -o ./public/assets/css/main.css --watch",
+    "tw:build": "npx @tailwindcss/cli -i ./src/input.css -o ./public/assets/css/main.css --minify",
+    "serve": "serve public -l 5173",
+    "dev": "concurrently \"npm:tw:watch\" \"npm:serve\"",
+    "build": "npm run tw:build"
+  },
+  "keywords": [
+    "frontend",
+    "html",
+    "css",
+    "javascript",
+    "tailwind",
+    "hubspot",
+    "crm",
+    "customer-support",
+    "portfolio"
+  ],
+  "author": "Collins Matanji",
+  "license": "MIT",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "serve": "^14.0.0"
+  }
+}

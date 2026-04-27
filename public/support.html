@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Support Desk | RevDesk CRM & Support Hub</title>
+
+  <meta
+    name="description"
+    content="A customer support dashboard portfolio page built with HTML, Tailwind CSS, JavaScript, and HubSpot-ready frontend structure."
+  />
+
+  <link rel="stylesheet" href="./assets/css/main.css" />
+  <script defer src="./assets/js/main.js"></script>
+</head>
+
+<body>
+  <div class="min-h-screen lg:flex">
+    <!-- Sidebar -->
+    <aside class="hidden w-20 shrink-0 bg-[var(--color-sidebar)] lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:flex-col lg:items-center lg:py-5">
+      <a
+        href="index.html"
+        class="theme-logo-badge flex h-11 w-11 items-center justify-center text-lg font-black"
+        aria-label="RevDesk Home"
+      >
+        R
+      </a>
+
+      <nav class="mt-8 flex flex-1 flex-col items-center gap-4">
+        <a
+          href="index.html"
+          class="flex h-11 w-11 items-center justify-center rounded-2xl text-white/65 transition hover:bg-white/10 hover:text-white"
+          title="Home"
+        >
+          ⌂
+        </a>
+
+        <a
+          href="sales.html"
+          class="flex h-11 w-11 items-center justify-center rounded-2xl text-white/65 transition hover:bg-white/10 hover:text-white"
+          title="Sales Dashboard"
+        >
+          ◉
+        </a>
+
+        <a
+          href="support.html"
+          class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/12 text-white shadow-inner"
+          title="Support Desk"
+        >
+          ☎
+        </a>
+
+        <a
+          href="hubspot.html"
+          class="flex h-11 w-11 items-center justify-center rounded-2xl text-white/65 transition hover:bg-white/10 hover:text-white"
+          title="HubSpot"
+        >
+          ◇
+        </a>
+      </nav>
+
+      <div class="grid gap-3">
+        <span class="block h-16 w-1 rounded-full bg-[var(--color-accent)]"></span>
+
+        <a
+          href="sales.html"
+          class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 text-white/65 transition hover:bg-white/10 hover:text-white"
+          title="Sales Dashboard"
+        >
+          ▣
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main App -->
+    <div class="min-h-screen flex-1 lg:pl-20">
+      <!-- Topbar -->
+      <header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-white/90 backdrop-blur-xl">
+        <div class="flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-4">
+            <button
+              id="mobileMenuButton"
+              class="inline-flex rounded-xl border border-[var(--color-border)] p-3 text-[var(--color-text)] lg:hidden"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+            >
+              ☰
+            </button>
+
+            <div>
+              <p class="text-xs font-black uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
+                RevDesk Support
+              </p>
+
+              <h1 class="text-xl font-black tracking-tight text-[var(--color-text)] sm:text-2xl">
+                Customer Support Desk
+              </h1>
+            </div>
+          </div>
+
+          <div class="hidden items-center gap-3 sm:flex">
+            <a href="index.html" class="btn-secondary">Homepage</a>
+            <a href="sales.html" class="btn-primary">Open Sales Dashboard</a>
+          </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden border-t border-[var(--color-border)] bg-white lg:hidden">
+          <div class="grid gap-3 px-4 py-5 sm:px-6">
+            <a
+              href="index.html"
+              class="rounded-xl px-4 py-3 text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-muted)]"
+            >
+              Home
+            </a>
+
+            <a
+              href="sales.html"
+              class="rounded-xl px-4 py-3 text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-muted)]"
+            >
+              Sales Dashboard
+            </a>
+
+            <a
+              href="support.html"
+              class="rounded-xl bg-[var(--color-accent-soft)] px-4 py-3 text-sm font-bold text-[var(--color-accent-hover)]"
+            >
+              Support Desk
+            </a>
+
+            <a
+              href="hubspot.html"
+              class="rounded-xl px-4 py-3 text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-muted)]"
+            >
+              HubSpot
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="px-4 py-6 sm:px-6 lg:px-8">
+        <!-- Support Intro -->
+        <section class="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
+          <div class="panel-dark p-6 sm:p-8">
+            <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <div>
+                <div class="theme-chip mb-5">
+                  <span class="h-2 w-2 rounded-full bg-[var(--color-accent)]"></span>
+                  Support operations
+                </div>
+
+                <h2 class="max-w-3xl text-3xl font-black tracking-tight text-white sm:text-4xl">
+                  Manage customer issues, priorities, and response workflows from one support desk.
+                </h2>
+
+                <p class="mt-4 max-w-2xl leading-7 text-white/70">
+                  This page demonstrates ticket rendering, search, filtering, priority badges,
+                  FAQ accordions, support request handling, and a dashboard-style customer service interface.
+                </p>
+              </div>
+
+              <div class="rounded-3xl bg-white/10 p-5">
+                <p class="text-sm font-semibold text-white/60">Average response</p>
+                <p class="mt-2 text-4xl font-black text-white">1h 24m</p>
+
+                <div class="mt-4 h-3 overflow-hidden rounded-full bg-white/10">
+                  <div class="h-full w-[82%] rounded-full bg-[var(--color-accent)]"></div>
+                </div>
+
+                <p class="mt-3 text-sm font-bold text-white/70">82% within SLA</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-soft p-6 sm:p-8">
+            <p class="text-sm font-black uppercase tracking-[0.22em] text-[var(--color-accent-hover)]">
+              Today’s support focus
+            </p>
+
+            <div class="mt-5 grid gap-4">
+              <div class="flex items-center justify-between rounded-2xl bg-[var(--color-surface-muted)] p-4">
+                <div>
+                  <p class="font-black text-[var(--color-text)]">Resolve high priority tickets</p>
+                  <p class="text-sm text-[var(--color-text-muted)]">3 urgent issues need action</p>
+                </div>
+
+                <span class="badge-danger">High</span>
+              </div>
+
+              <div class="flex items-center justify-between rounded-2xl bg-[var(--color-surface-muted)] p-4">
+                <div>
+                  <p class="font-black text-[var(--color-text)]">Follow up pending customers</p>
+                  <p class="text-sm text-[var(--color-text-muted)]">5 conversations waiting</p>
+                </div>
+
+                <span class="badge-success">Pending</span>
+              </div>
+
+              <div class="flex items-center justify-between rounded-2xl bg-[var(--color-surface-muted)] p-4">
+                <div>
+                  <p class="font-black text-[var(--color-text)]">Update FAQ knowledge base</p>
+                  <p class="text-sm text-[var(--color-text-muted)]">2 recurring questions found</p>
+                </div>
+
+                <span class="badge-success">FAQ</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI Cards -->
+        <section class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <article class="card-soft p-6">
+            <p class="text-sm font-bold text-[var(--color-text-muted)]">Open Tickets</p>
+
+            <div class="mt-4 flex items-end justify-between">
+              <p class="text-3xl font-black text-[var(--color-text)]">34</p>
+              <span class="badge-danger">+6</span>
+            </div>
+          </article>
+
+          <article class="card-soft p-6">
+            <p class="text-sm font-bold text-[var(--color-text-muted)]">Resolved Today</p>
+
+            <div class="mt-4 flex items-end justify-between">
+              <p class="text-3xl font-black text-[var(--color-text)]">21</p>
+              <span class="badge-success">Good</span>
+            </div>
+          </article>
+
+          <article class="card-soft p-6">
+            <p class="text-sm font-bold text-[var(--color-text-muted)]">Customer Satisfaction</p>
+
+            <div class="mt-4 flex items-end justify-between">
+              <p class="text-3xl font-black text-[var(--color-text)]">96%</p>
+              <span class="badge-success">+4%</span>
+            </div>
+          </article>
+
+          <article class="card-soft p-6">
+            <p class="text-sm font-bold text-[var(--color-text-muted)]">SLA Risk</p>
+
+            <div class="mt-4 flex items-end justify-between">
+              <p class="text-3xl font-black text-[var(--color-text)]">4</p>
+              <span class="badge-danger">Watch</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Ticket Controls -->
+        <section class="mt-6 card-soft p-6">
+          <div class="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+            <div>
+              <p class="text-sm font-black uppercase tracking-[0.22em] text-[var(--color-accent-hover)]">
+                Ticket queue
+              </p>
+
+              <h2 class="mt-2 text-2xl font-black text-[var(--color-text)]">
+                Customer support tickets
+              </h2>
+
+              <p class="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-text-muted)]">
+                Search customer issues, filter by status, and separate tickets by priority.
+              </p>
+            </div>
+
+            <div class="grid gap-3 md:grid-cols-[1fr_190px_190px] xl:w-[760px]">
+              <label class="grid gap-2">
+                <span class="text-sm font-bold text-[var(--color-text)]">Search tickets</span>
+                <input
+                  id="ticketSearchInput"
+                  type="search"
+                  placeholder="Search customer, subject, company..."
+                  class="theme-input"
+                />
+              </label>
+
+              <label class="grid gap-2">
+                <span class="text-sm font-bold text-[var(--color-text)]">Status</span>
+                <select id="ticketStatusFilter" class="theme-input">
+                  <option value="All">All statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </label>
+
+              <label class="grid gap-2">
+                <span class="text-sm font-bold text-[var(--color-text)]">Priority</span>
+                <select id="ticketPriorityFilter" class="theme-input">
+                  <option value="All">All priorities</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div id="ticketGrid" class="mt-6 grid gap-4 lg:grid-cols-2 xl:grid-cols-3"></div>
+
+          <p id="emptyTicketState" class="mt-6 hidden rounded-3xl bg-[var(--color-surface-muted)] p-6 text-center font-bold text-[var(--color-text-muted)]">
+            No tickets match your search or selected filters.
+          </p>
+        </section>
+
+        <!-- FAQ + Support Request -->
+        <section class="mt-6 grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
+          <!-- FAQ -->
+          <div class="card-soft p-6">
+            <p class="text-sm font-black uppercase tracking-[0.22em] text-[var(--color-accent-hover)]">
+              Knowledge base
+            </p>
+
+            <h2 class="mt-2 text-2xl font-black text-[var(--color-text)]">
+              Common customer questions
+            </h2>
+
+            <div class="mt-6 grid gap-3">
+              <article class="faq-item rounded-2xl border border-[var(--color-border)] bg-white">
+                <button class="faq-question flex w-full items-center justify-between gap-4 p-4 text-left font-black text-[var(--color-text)]">
+                  <span>How do I reset a customer’s dashboard access?</span>
+                  <span class="faq-icon text-xl">+</span>
+                </button>
+
+                <div class="faq-answer hidden px-4 pb-4 text-sm leading-6 text-[var(--color-text-muted)]">
+                  Verify the customer account, confirm their email, then send a password reset link from the account settings screen.
+                </div>
+              </article>
+
+              <article class="faq-item rounded-2xl border border-[var(--color-border)] bg-white">
+                <button class="faq-question flex w-full items-center justify-between gap-4 p-4 text-left font-black text-[var(--color-text)]">
+                  <span>When should a ticket be escalated?</span>
+                  <span class="faq-icon text-xl">+</span>
+                </button>
+
+                <div class="faq-answer hidden px-4 pb-4 text-sm leading-6 text-[var(--color-text-muted)]">
+                  Escalate when there is a billing issue, repeated technical failure, enterprise customer complaint, or SLA risk.
+                </div>
+              </article>
+
+              <article class="faq-item rounded-2xl border border-[var(--color-border)] bg-white">
+                <button class="faq-question flex w-full items-center justify-between gap-4 p-4 text-left font-black text-[var(--color-text)]">
+                  <span>How does support connect to sales?</span>
+                  <span class="faq-icon text-xl">+</span>
+                </button>
+
+                <div class="faq-answer hidden px-4 pb-4 text-sm leading-6 text-[var(--color-text-muted)]">
+                  Support insights can reveal upsell opportunities, product friction, onboarding gaps, and customer success risks.
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Support Request Form -->
+          <div class="card-soft p-6">
+            <p class="text-sm font-black uppercase tracking-[0.22em] text-[var(--color-accent-hover)]">
+              New request
+            </p>
+
+            <h2 class="mt-2 text-2xl font-black text-[var(--color-text)]">
+              Create a support request
+            </h2>
+
+            <p class="mt-2 text-sm leading-6 text-[var(--color-text-muted)]">
+              This form demonstrates support intake logic. In a HubSpot setup, this could connect to a ticket pipeline or service workflow.
+            </p>
+
+            <form id="supportRequestForm" class="mt-6 grid gap-4">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="grid gap-2">
+                  <span class="text-sm font-bold text-[var(--color-text)]">Customer name</span>
+                  <input
+                    type="text"
+                    name="customer"
+                    required
+                    placeholder="John Customer"
+                    class="theme-input"
+                  />
+                </label>
+
+                <label class="grid gap-2">
+                  <span class="text-sm font-bold text-[var(--color-text)]">Company</span>
+                  <input
+                    type="text"
+                    name="company"
+                    required
+                    placeholder="Company Ltd"
+                    class="theme-input"
+                  />
+                </label>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="grid gap-2">
+                  <span class="text-sm font-bold text-[var(--color-text)]">Priority</span>
+                  <select name="priority" class="theme-input">
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                  </select>
+                </label>
+
+                <label class="grid gap-2">
+                  <span class="text-sm font-bold text-[var(--color-text)]">Issue type</span>
+                  <select name="issue_type" class="theme-input">
+                    <option>Login Issue</option>
+                    <option>Billing Question</option>
+                    <option>Product Bug</option>
+                    <option>Onboarding Help</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="grid gap-2">
+                <span class="text-sm font-bold text-[var(--color-text)]">Message</span>
+                <textarea
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Describe the customer issue..."
+                  class="theme-input resize-none"
+                ></textarea>
+              </label>
+
+              <button type="submit" class="btn-primary w-full">
+                Create Support Ticket
+              </button>
+
+              <p
+                id="supportRequestSuccess"
+                class="hidden rounded-2xl bg-[var(--color-accent-soft)] p-4 text-sm font-bold text-[var(--color-accent-hover)]"
+              >
+                Support ticket created successfully.
+              </p>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

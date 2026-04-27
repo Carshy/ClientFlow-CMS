@@ -8,7 +8,7 @@
     "tw:build": "npx @tailwindcss/cli -i ./src/input.css -o ./public/assets/css/main.css --minify",
     "serve": "serve public -l 5173",
     "dev": "concurrently \"npm:tw:watch\" \"npm:serve\"",
-    "build": "npm run tw:build"
+    "build": "cp src/js/main.js public/assets/js/main.js && npm run tw:build"
   },
   "keywords": [
     "frontend",

@@ -97,7 +97,7 @@ const salesLeads = [
     assignedTo: "Sarah - Sales Rep",
     urgency: "High",
     action: "Call within 2 hours and qualify fleet management needs.",
-    impact: "Fast follow-up can prevent this qualified lead from choosing a competitor."
+    impact: "Fast follow-up could prevent this high-value logistics lead from choosing a competitor."
   },
   {
     id: 2,
@@ -106,11 +106,11 @@ const salesLeads = [
     source: "LinkedIn Campaign",
     value: 8400,
     status: "Contacted",
-    segment: "SMB",
-    assignedTo: "Kevin - Account Executive",
+    segment: "Fintech",
+    assignedTo: "Brian - Account Executive",
     urgency: "Medium",
     action: "Send follow-up email with pricing options and implementation timeline.",
-    impact: "A clear follow-up can keep the prospect engaged after the first sales conversation."
+    impact: "Clear pricing follow-up can move the lead from interest to proposal stage."
   },
   {
     id: 3,
@@ -119,11 +119,11 @@ const salesLeads = [
     source: "Referral",
     value: 16200,
     status: "Qualified",
-    segment: "Enterprise",
-    assignedTo: "Linda - Senior Sales Rep",
+    segment: "Healthcare",
+    assignedTo: "Njeri - Senior Sales Rep",
     urgency: "High",
-    action: "Schedule product walkthrough with sales engineer and compliance lead.",
-    impact: "This healthcare lead has high account value and needs confidence in security and workflow fit."
+    action: "Schedule product walkthrough focused on patient support workflows.",
+    impact: "The healthcare segment has strong expansion potential if the first clinic converts."
   },
   {
     id: 4,
@@ -132,11 +132,11 @@ const salesLeads = [
     source: "Website CTA",
     value: 9800,
     status: "Proposal",
-    segment: "Mid-Market",
-    assignedTo: "James - Sales Rep",
-    urgency: "Medium",
-    action: "Review proposal terms and prepare updated quote before Friday.",
-    impact: "A delayed proposal could slow decision-making and reduce close probability."
+    segment: "Retail",
+    assignedTo: "Kevin - Sales Rep",
+    urgency: "High",
+    action: "Review proposal terms and prepare an updated quote before close of business.",
+    impact: "This deal is close to decision stage and delays may reduce win probability."
   },
   {
     id: 5,
@@ -145,11 +145,11 @@ const salesLeads = [
     source: "Webinar",
     value: 6200,
     status: "Closed Won",
-    segment: "SMB",
-    assignedTo: "Mary - Account Executive",
+    segment: "Education",
+    assignedTo: "Sarah - Sales Rep",
     urgency: "Low",
     action: "Hand over customer to onboarding and customer success team.",
-    impact: "A clean handoff improves onboarding and lowers early churn risk."
+    impact: "Clean handoff reduces onboarding friction and improves early customer satisfaction."
   },
   {
     id: 6,
@@ -158,11 +158,11 @@ const salesLeads = [
     source: "HubSpot Website Form",
     value: 14300,
     status: "New",
-    segment: "Mid-Market",
-    assignedTo: "Unassigned",
+    segment: "SaaS",
+    assignedTo: "Njeri - Senior Sales Rep",
     urgency: "High",
-    action: "Assign sales owner and qualify support workflow pain points.",
-    impact: "Unassigned leads create revenue leakage because no one owns follow-up responsibility."
+    action: "Qualify business need and confirm number of support agents.",
+    impact: "This lead matches the ideal customer profile and should receive immediate attention."
   },
   {
     id: 7,
@@ -171,11 +171,11 @@ const salesLeads = [
     source: "Google Search",
     value: 7200,
     status: "Qualified",
-    segment: "SMB",
-    assignedTo: "Daniel - Sales Rep",
+    segment: "Consumer Goods",
+    assignedTo: "Brian - Account Executive",
     urgency: "Medium",
-    action: "Prepare use-case demo focused on support workflow and customer response time.",
-    impact: "A tailored demo can connect the product to the customer’s operational pain points."
+    action: "Prepare use-case demo focused on distributor support workflow.",
+    impact: "A tailored demo can show clear operational value and improve conversion chances."
   }
 ];
 
@@ -184,7 +184,7 @@ const salesLeads = [
 --------------------------------------- */
 
 const getLeadStatusBadgeClass = (status) => {
-  if (status === "New") {
+  if (status === "New" || status === "Proposal") {
     return "badge-danger";
   }
 
@@ -214,7 +214,7 @@ if (pipelineContainer) {
             <div>
               <h3 class="font-black text-[var(--color-text)]">${stage.name}</h3>
               <p class="mt-1 text-sm font-semibold text-[var(--color-text-muted)]">
-                ${stage.count} active opportunities
+                ${stage.count} active leads
               </p>
             </div>
 
@@ -229,7 +229,7 @@ if (pipelineContainer) {
           </div>
 
           <p class="mt-3 text-xs font-bold text-[var(--color-text-muted)]">
-            ${stage.progress}% activity this week
+            ${stage.progress}% stage activity
           </p>
         </article>
       `;
@@ -262,7 +262,7 @@ const renderLeadTableRows = (leads) => {
 
               <div>
                 <p class="font-black text-[var(--color-text)]">${lead.name}</p>
-                <p class="text-sm text-[var(--color-text-muted)]">${lead.source}</p>
+                <p class="text-sm text-[var(--color-text-muted)]">${lead.segment}</p>
               </div>
             </div>
           </td>
@@ -272,15 +272,19 @@ const renderLeadTableRows = (leads) => {
           </td>
 
           <td class="px-5 py-4 text-[var(--color-text-muted)]">
-            ${lead.segment}
+            ${lead.source}
           </td>
 
           <td class="px-5 py-4 font-black text-[var(--color-text)]">
             ${formatCurrency(lead.value)}
           </td>
 
-          <td class="px-5 py-4 text-[var(--color-text-muted)]">
+          <td class="px-5 py-4 text-sm font-bold text-[var(--color-text-muted)]">
             ${lead.assignedTo}
+          </td>
+
+          <td class="px-5 py-4">
+            <span class="${getUrgencyBadgeClass(lead.urgency)}">${lead.urgency}</span>
           </td>
 
           <td class="px-5 py-4">
@@ -330,8 +334,8 @@ const renderLeadCards = (leads) => {
             </div>
 
             <div class="flex justify-between gap-4">
-              <span class="text-sm font-bold text-[var(--color-text-muted)]">Segment</span>
-              <span class="text-sm font-black text-[var(--color-text)]">${lead.segment}</span>
+              <span class="text-sm font-bold text-[var(--color-text-muted)]">Value</span>
+              <span class="text-sm font-black text-[var(--color-text)]">${formatCurrency(lead.value)}</span>
             </div>
 
             <div class="flex justify-between gap-4">
@@ -340,21 +344,17 @@ const renderLeadCards = (leads) => {
             </div>
 
             <div class="flex justify-between gap-4">
-              <span class="text-sm font-bold text-[var(--color-text-muted)]">Value</span>
-              <span class="text-sm font-black text-[var(--color-text)]">${formatCurrency(lead.value)}</span>
+              <span class="text-sm font-bold text-[var(--color-text-muted)]">Status</span>
+              <span class="${getLeadStatusBadgeClass(lead.status)}">${lead.status}</span>
             </div>
           </div>
 
-          <div class="mt-4 flex items-center justify-between gap-3">
-            <span class="${getLeadStatusBadgeClass(lead.status)}">${lead.status}</span>
-
-            <button
-              class="view-lead-btn rounded-xl border border-[var(--color-border)] px-4 py-3 text-sm font-black text-[var(--color-text)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent-hover)]"
-              data-lead-id="${lead.id}"
-            >
-              View Detail
-            </button>
-          </div>
+          <button
+            class="view-lead-btn mt-4 w-full rounded-xl border border-[var(--color-border)] px-4 py-3 text-sm font-black text-[var(--color-text)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent-hover)]"
+            data-lead-id="${lead.id}"
+          >
+            View Business Detail
+          </button>
         </article>
       `;
     })
@@ -371,8 +371,7 @@ const getFilteredLeads = () => {
       lead.company.toLowerCase().includes(searchValue) ||
       lead.source.toLowerCase().includes(searchValue) ||
       lead.segment.toLowerCase().includes(searchValue) ||
-      lead.assignedTo.toLowerCase().includes(searchValue) ||
-      lead.impact.toLowerCase().includes(searchValue);
+      lead.assignedTo.toLowerCase().includes(searchValue);
 
     const matchesStatus = statusValue === "All" || lead.status === statusValue;
 
@@ -413,11 +412,11 @@ const closeLeadModal = document.querySelector("#closeLeadModal");
 const modalLeadName = document.querySelector("#modalLeadName");
 const modalLeadCompany = document.querySelector("#modalLeadCompany");
 const modalLeadValue = document.querySelector("#modalLeadValue");
-const modalLeadSegment = document.querySelector("#modalLeadSegment");
-const modalLeadUrgency = document.querySelector("#modalLeadUrgency");
 const modalLeadSource = document.querySelector("#modalLeadSource");
+const modalLeadSegment = document.querySelector("#modalLeadSegment");
 const modalLeadOwner = document.querySelector("#modalLeadOwner");
 const modalLeadStatus = document.querySelector("#modalLeadStatus");
+const modalLeadUrgency = document.querySelector("#modalLeadUrgency");
 const modalLeadAction = document.querySelector("#modalLeadAction");
 const modalLeadImpact = document.querySelector("#modalLeadImpact");
 
@@ -428,16 +427,23 @@ const openLeadModal = (leadId) => {
 
   if (!lead) return;
 
-  modalLeadName.textContent = lead.name;
-  modalLeadCompany.textContent = lead.company;
-  modalLeadValue.textContent = formatCurrency(lead.value);
-  modalLeadSegment.textContent = lead.segment;
-  modalLeadUrgency.innerHTML = `<span class="${getUrgencyBadgeClass(lead.urgency)}">${lead.urgency}</span>`;
-  modalLeadSource.textContent = lead.source;
-  modalLeadOwner.textContent = lead.assignedTo;
-  modalLeadStatus.innerHTML = `<span class="${getLeadStatusBadgeClass(lead.status)}">${lead.status}</span>`;
-  modalLeadAction.textContent = lead.action;
-  modalLeadImpact.textContent = lead.impact;
+  if (modalLeadName) modalLeadName.textContent = lead.name;
+  if (modalLeadCompany) modalLeadCompany.textContent = lead.company;
+  if (modalLeadValue) modalLeadValue.textContent = formatCurrency(lead.value);
+  if (modalLeadSource) modalLeadSource.textContent = lead.source;
+  if (modalLeadSegment) modalLeadSegment.textContent = lead.segment;
+  if (modalLeadOwner) modalLeadOwner.textContent = lead.assignedTo;
+
+  if (modalLeadStatus) {
+    modalLeadStatus.innerHTML = `<span class="${getLeadStatusBadgeClass(lead.status)}">${lead.status}</span>`;
+  }
+
+  if (modalLeadUrgency) {
+    modalLeadUrgency.innerHTML = `<span class="${getUrgencyBadgeClass(lead.urgency)}">${lead.urgency} urgency</span>`;
+  }
+
+  if (modalLeadAction) modalLeadAction.textContent = lead.action;
+  if (modalLeadImpact) modalLeadImpact.textContent = lead.impact;
 
   leadModal.classList.remove("hidden");
   leadModal.classList.add("flex");
@@ -483,12 +489,12 @@ const supportTickets = [
     id: 2048,
     customer: "Mia Carver",
     company: "UrbanCart Retail",
-    subject: "Customers cannot complete checkout",
-    message: "Checkout fails after discount code is applied, blocking online orders.",
+    subject: "Customer cannot complete checkout",
+    message: "Checkout fails after a discount code is applied.",
     status: "Open",
     priority: "High",
     channel: "Live Chat",
-    time: "9:59 AM",
+    time: "9:59 PM",
     customerTier: "Enterprise",
     slaRisk: "At Risk",
     accountValue: 24000,
@@ -505,11 +511,11 @@ const supportTickets = [
     priority: "Medium",
     channel: "Email",
     time: "10:20 AM",
-    customerTier: "Mid-Market",
+    customerTier: "Growth",
     slaRisk: "Monitoring",
     accountValue: 8400,
-    assignedTo: "Alicia - Billing Support",
-    impact: "Billing confusion can delay renewal confidence and create account dissatisfaction."
+    assignedTo: "Aisha - Billing Support",
+    impact: "Delayed billing visibility can slow payment and increase support volume."
   },
   {
     id: 2050,
@@ -521,59 +527,59 @@ const supportTickets = [
     priority: "Low",
     channel: "Portal",
     time: "11:15 AM",
-    customerTier: "Enterprise",
-    slaRisk: "Clear",
+    customerTier: "Mid-Market",
+    slaRisk: "Stable",
     accountValue: 16200,
     assignedTo: "Daniel - Support Agent",
-    impact: "Quick access recovery protects administrator productivity."
+    impact: "Quick resolution protects user productivity and reduces repeat tickets."
   },
   {
     id: 2051,
     customer: "Brian Kiptoo",
     company: "SwiftDesk Solutions",
     subject: "API sync delay with CRM",
-    message: "Customer reports delayed lead updates between website forms and CRM records.",
+    message: "Customer reports delayed lead updates between forms and CRM records.",
     status: "Open",
     priority: "High",
     channel: "HubSpot",
     time: "12:05 PM",
-    customerTier: "Mid-Market",
+    customerTier: "SaaS",
     slaRisk: "At Risk",
     accountValue: 14300,
-    assignedTo: "Monica - Technical Support",
-    impact: "CRM sync delays can cause missed sales follow-ups and inaccurate reporting."
+    assignedTo: "Kevin - Support Agent",
+    impact: "CRM sync delays can cause missed sales follow-ups and affect pipeline accuracy."
   },
   {
     id: 2052,
     customer: "Lydia Moraa",
     company: "GreenLeaf Foods",
-    subject: "Wrong support agent assignment",
-    message: "Tickets from food distribution customers are being assigned to the wrong team.",
+    subject: "Agent assignment question",
+    message: "Customer wants to know why tickets are being assigned to the wrong team.",
     status: "Pending",
     priority: "Medium",
     channel: "Live Chat",
     time: "1:40 PM",
-    customerTier: "SMB",
+    customerTier: "Mid-Market",
     slaRisk: "Monitoring",
     accountValue: 7200,
-    assignedTo: "Peter - Support Ops",
-    impact: "Incorrect routing slows response time and frustrates customers."
+    assignedTo: "Moses - Support Agent",
+    impact: "Incorrect routing can slow resolution and create customer frustration."
   },
   {
     id: 2053,
     customer: "Daniel Mwangi",
     company: "BrightPath Logistics",
-    subject: "Exported report missing SLA columns",
-    message: "The exported report does not include SLA risk, account tier, or priority.",
+    subject: "Exported report missing columns",
+    message: "The exported customer support report does not include SLA risk and priority.",
     status: "Open",
     priority: "Medium",
     channel: "Email",
     time: "2:10 PM",
-    customerTier: "Mid-Market",
+    customerTier: "Enterprise",
     slaRisk: "Monitoring",
     accountValue: 12500,
-    assignedTo: "Nora - Product Support",
-    impact: "Missing reporting fields reduce management visibility into customer risk."
+    assignedTo: "Aisha - Billing Support",
+    impact: "Missing reporting fields limit manager visibility into support risk."
   },
   {
     id: 2054,
@@ -585,11 +591,11 @@ const supportTickets = [
     priority: "Low",
     channel: "Portal",
     time: "3:25 PM",
-    customerTier: "SMB",
-    slaRisk: "Clear",
+    customerTier: "Education",
+    slaRisk: "Stable",
     accountValue: 6200,
-    assignedTo: "Irene - Customer Success",
-    impact: "Better onboarding content reduces future support volume."
+    assignedTo: "Daniel - Support Agent",
+    impact: "Better onboarding material reduces future support workload."
   }
 ];
 
@@ -613,7 +619,7 @@ const getTicketPriorityClass = (priority) => {
   return "badge-success";
 };
 
-const getSlaBadgeClass = (slaRisk) => {
+const getSlaRiskClass = (slaRisk) => {
   if (slaRisk === "At Risk") {
     return "badge-danger";
   }
@@ -643,8 +649,7 @@ const getFilteredTickets = () => {
       ticket.subject.toLowerCase().includes(searchValue) ||
       ticket.channel.toLowerCase().includes(searchValue) ||
       ticket.customerTier.toLowerCase().includes(searchValue) ||
-      ticket.assignedTo.toLowerCase().includes(searchValue) ||
-      ticket.impact.toLowerCase().includes(searchValue);
+      ticket.assignedTo.toLowerCase().includes(searchValue);
 
     const matchesStatus = statusValue === "All" || ticket.status === statusValue;
     const matchesPriority = priorityValue === "All" || ticket.priority === priorityValue;
@@ -679,7 +684,7 @@ const renderTickets = () => {
 
           <div class="mt-5">
             <p class="text-xs font-black uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
-              Ticket #${ticket.id} · ${ticket.customerTier}
+              Ticket #${ticket.id}
             </p>
 
             <h4 class="mt-2 text-lg font-black leading-6 text-[var(--color-text)]">
@@ -699,7 +704,12 @@ const renderTickets = () => {
 
             <div class="flex items-center justify-between gap-4">
               <span class="text-sm font-bold text-[var(--color-text-muted)]">SLA risk</span>
-              <span class="${getSlaBadgeClass(ticket.slaRisk)}">${ticket.slaRisk}</span>
+              <span class="${getSlaRiskClass(ticket.slaRisk)}">${ticket.slaRisk}</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-sm font-bold text-[var(--color-text-muted)]">Customer tier</span>
+              <span class="text-sm font-black text-[var(--color-text)]">${ticket.customerTier}</span>
             </div>
 
             <div class="flex items-center justify-between gap-4">
@@ -708,19 +718,19 @@ const renderTickets = () => {
             </div>
 
             <div class="flex items-center justify-between gap-4">
-              <span class="text-sm font-bold text-[var(--color-text-muted)]">Owner</span>
+              <span class="text-sm font-bold text-[var(--color-text-muted)]">Assigned to</span>
               <span class="text-sm font-black text-[var(--color-text)]">${ticket.assignedTo}</span>
-            </div>
-
-            <div class="flex items-center justify-between gap-4">
-              <span class="text-sm font-bold text-[var(--color-text-muted)]">Channel</span>
-              <span class="text-sm font-black text-[var(--color-text)]">${ticket.channel}</span>
             </div>
           </div>
 
-          <div class="mt-5 rounded-2xl bg-[var(--color-danger-soft)] p-4">
-            <p class="text-sm font-black text-[var(--color-danger)]">Business impact</p>
-            <p class="mt-2 text-sm leading-6 text-[var(--color-text)]">${ticket.impact}</p>
+          <div class="mt-5 rounded-2xl border border-[var(--color-border)] bg-white p-4">
+            <p class="text-xs font-black uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+              Business impact
+            </p>
+
+            <p class="mt-2 text-sm leading-6 text-[var(--color-text)]">
+              ${ticket.impact}
+            </p>
           </div>
 
           <div class="mt-5 flex flex-col gap-3 sm:flex-row">

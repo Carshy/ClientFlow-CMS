@@ -385,6 +385,9 @@
   .flex-col {
     flex-direction: column;
   }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
   .items-center {
     align-items: center;
   }
@@ -489,9 +492,6 @@
   .border-\[var\(--color-border\)\] {
     border-color: var(--color-border);
   }
-  .border-slate-200 {
-    border-color: var(--color-slate-200);
-  }
   .border-white\/10 {
     border-color: color-mix(in srgb, #fff 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -524,9 +524,6 @@
   }
   .bg-\[var\(--color-app-bg\)\] {
     background-color: var(--color-app-bg);
-  }
-  .bg-\[var\(--color-danger-soft\)\] {
-    background-color: var(--color-danger-soft);
   }
   .bg-\[var\(--color-sidebar\)\] {
     background-color: var(--color-sidebar);
@@ -712,9 +709,6 @@
   }
   .text-\[var\(--color-accent-hover\)\] {
     color: var(--color-accent-hover);
-  }
-  .text-\[var\(--color-danger\)\] {
-    color: var(--color-danger);
   }
   .text-\[var\(--color-sidebar\)\] {
     color: var(--color-sidebar);
@@ -1001,11 +995,6 @@
       left: calc(var(--spacing) * 0);
     }
   }
-  .lg\:block {
-    @media (width >= 64rem) {
-      display: block;
-    }
-  }
   .lg\:flex {
     @media (width >= 64rem) {
       display: flex;
@@ -1111,6 +1100,16 @@
     @media (width >= 64rem) {
       font-size: var(--text-7xl);
       line-height: var(--tw-leading, var(--text-7xl--line-height));
+    }
+  }
+  .xl\:block {
+    @media (width >= 80rem) {
+      display: block;
+    }
+  }
+  .xl\:hidden {
+    @media (width >= 80rem) {
+      display: none;
     }
   }
   .xl\:w-\[760px\] {

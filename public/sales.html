@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Sales Dashboard | RevDesk CRM & Support Hub</title>
+  <title>Sales Operations Dashboard | RevDesk</title>
 
   <meta
     name="description"
-    content="A CRM-style sales dashboard portfolio page built with HTML, Tailwind CSS, JavaScript, and HubSpot-ready frontend structure."
+    content="A real-world sales operations dashboard for lead tracking, pipeline visibility, sales ownership, urgency, and business impact."
   />
 
   <link rel="stylesheet" href="./assets/css/main.css" />
@@ -91,8 +91,9 @@
 
             <div>
               <p class="text-xs font-black uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
-                RevDesk CRM
+                Internal Sales Operations
               </p>
+
               <h1 class="text-xl font-black tracking-tight text-[var(--color-text)] sm:text-2xl">
                 Sales Dashboard
               </h1>
@@ -147,60 +148,63 @@
               <div>
                 <div class="theme-chip mb-5">
                   <span class="h-2 w-2 rounded-full bg-[var(--color-accent)]"></span>
-                  CRM sales overview
+                  Lead tracking and revenue visibility
                 </div>
 
                 <h2 class="max-w-3xl text-3xl font-black tracking-tight text-white sm:text-4xl">
-                  Track leads, pipeline value, and follow-up activity in one clean dashboard.
+                  Help sales teams respond faster, prioritize high-value leads, and prevent missed opportunities.
                 </h2>
 
                 <p class="mt-4 max-w-2xl leading-7 text-white/70">
-                  This page demonstrates JavaScript rendering, reusable dashboard cards, search,
-                  filtering, status badges, and a CRM-style lead detail modal.
+                  This dashboard supports real sales operations by tracking lead source, deal value,
+                  assigned representative, customer segment, urgency, next action, and business impact.
                 </p>
               </div>
 
               <div class="rounded-3xl bg-white/10 p-5">
-                <p class="text-sm font-semibold text-white/60">Monthly target</p>
+                <p class="text-sm font-semibold text-white/60">Monthly revenue target</p>
                 <p class="mt-2 text-4xl font-black text-white">$120K</p>
 
                 <div class="mt-4 h-3 overflow-hidden rounded-full bg-white/10">
                   <div class="h-full w-[70%] rounded-full bg-[var(--color-accent)]"></div>
                 </div>
 
-                <p class="mt-3 text-sm font-bold text-white/70">70% achieved</p>
+                <p class="mt-3 text-sm font-bold text-white/70">70% achieved from active pipeline</p>
               </div>
             </div>
           </div>
 
           <div class="card-soft p-6 sm:p-8">
             <p class="text-sm font-black uppercase tracking-[0.22em] text-[var(--color-accent-hover)]">
-              Today’s action list
+              Today’s sales risk
             </p>
 
             <div class="mt-5 grid gap-4">
               <div class="flex items-center justify-between rounded-2xl bg-[var(--color-surface-muted)] p-4">
                 <div>
-                  <p class="font-black text-[var(--color-text)]">Follow up hot leads</p>
-                  <p class="text-sm text-[var(--color-text-muted)]">4 leads need attention</p>
+                  <p class="font-black text-[var(--color-text)]">Hot leads need follow-up</p>
+                  <p class="text-sm text-[var(--color-text-muted)]">4 high-value leads need action today</p>
                 </div>
+
                 <span class="badge-danger">Urgent</span>
               </div>
 
               <div class="flex items-center justify-between rounded-2xl bg-[var(--color-surface-muted)] p-4">
                 <div>
-                  <p class="font-black text-[var(--color-text)]">Review demo requests</p>
-                  <p class="text-sm text-[var(--color-text-muted)]">3 HubSpot form submissions</p>
+                  <p class="font-black text-[var(--color-text)]">HubSpot demo requests</p>
+                  <p class="text-sm text-[var(--color-text-muted)]">3 new website form submissions</p>
                 </div>
+
                 <span class="badge-success">CRM</span>
               </div>
 
               <div class="flex items-center justify-between rounded-2xl bg-[var(--color-surface-muted)] p-4">
                 <div>
-                  <p class="font-black text-[var(--color-text)]">Update proposal stage</p>
-                  <p class="text-sm text-[var(--color-text-muted)]">2 deals awaiting decision</p>
+                  <p class="font-black text-[var(--color-text)]">Proposal decisions pending</p>
+                  <p class="text-sm text-[var(--color-text-muted)]">2 deals need manager review</p>
                 </div>
-                <span class="badge-success">Pipeline</span>
+
+                <span class="badge-danger">Risk</span>
               </div>
             </div>
           </div>
@@ -209,7 +213,8 @@
         <!-- KPI Cards -->
         <section class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <article class="card-soft p-6">
-            <p class="text-sm font-bold text-[var(--color-text-muted)]">Pipeline Value</p>
+            <p class="text-sm font-bold text-[var(--color-text-muted)]">Active Pipeline Value</p>
+
             <div class="mt-4 flex items-end justify-between">
               <p class="text-3xl font-black text-[var(--color-text)]">$84,250</p>
               <span class="badge-success">+12%</span>
@@ -217,7 +222,8 @@
           </article>
 
           <article class="card-soft p-6">
-            <p class="text-sm font-bold text-[var(--color-text-muted)]">New Leads</p>
+            <p class="text-sm font-bold text-[var(--color-text-muted)]">New Qualified Leads</p>
+
             <div class="mt-4 flex items-end justify-between">
               <p class="text-3xl font-black text-[var(--color-text)]">128</p>
               <span class="badge-success">+18</span>
@@ -226,6 +232,7 @@
 
           <article class="card-soft p-6">
             <p class="text-sm font-bold text-[var(--color-text-muted)]">Conversion Rate</p>
+
             <div class="mt-4 flex items-end justify-between">
               <p class="text-3xl font-black text-[var(--color-text)]">18.6%</p>
               <span class="badge-success">+3.1%</span>
@@ -233,7 +240,8 @@
           </article>
 
           <article class="card-soft p-6">
-            <p class="text-sm font-bold text-[var(--color-text-muted)]">Follow-ups Due</p>
+            <p class="text-sm font-bold text-[var(--color-text-muted)]">Missed Follow-up Risk</p>
+
             <div class="mt-4 flex items-end justify-between">
               <p class="text-3xl font-black text-[var(--color-text)]">9</p>
               <span class="badge-danger">Today</span>
@@ -248,33 +256,35 @@
               <p class="text-sm font-black uppercase tracking-[0.22em] text-[var(--color-accent-hover)]">
                 Pipeline stages
               </p>
+
               <h2 class="mt-2 text-2xl font-black text-[var(--color-text)]">
-                Deal movement by stage
+                Deal movement and revenue exposure
               </h2>
             </div>
 
             <p class="max-w-xl text-sm leading-6 text-[var(--color-text-muted)]">
-              Visual pipeline cards help sales teams understand where leads are sitting and where follow-up is needed.
+              Managers can quickly see where deals are sitting, how much value is at stake,
+              and where follow-up bottlenecks may affect revenue.
             </p>
           </div>
 
           <div id="pipelineStages" class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-5"></div>
         </section>
 
-        <!-- Lead Controls -->
+        <!-- Lead Management -->
         <section class="mt-6 card-soft p-6">
           <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p class="text-sm font-black uppercase tracking-[0.22em] text-[var(--color-accent-hover)]">
-                Lead management
+                Lead management queue
               </p>
 
               <h2 class="mt-2 text-2xl font-black text-[var(--color-text)]">
-                Recent leads and opportunities
+                Leads, ownership, urgency, and next action
               </h2>
 
               <p class="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-text-muted)]">
-                Search by lead, company, or source. Filter by status to demonstrate frontend JavaScript logic.
+                Search by lead, company, source, segment, or assigned rep. Filter by stage to identify where attention is needed.
               </p>
             </div>
 
@@ -284,7 +294,7 @@
                 <input
                   id="leadSearchInput"
                   type="search"
-                  placeholder="Search name, company, or source..."
+                  placeholder="Search lead, company, source, rep..."
                   class="theme-input"
                 />
               </label>
@@ -304,25 +314,38 @@
           </div>
 
           <!-- Desktop Table -->
-          <div class="mt-6 hidden overflow-hidden rounded-3xl border border-[var(--color-border)] lg:block">
+          <div class="mt-6 hidden overflow-hidden rounded-3xl border border-[var(--color-border)] xl:block">
             <table class="w-full border-collapse bg-white text-left">
               <thead class="bg-[var(--color-surface-muted)]">
                 <tr>
                   <th class="px-5 py-4 text-xs font-black uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
                     Lead
                   </th>
+
                   <th class="px-5 py-4 text-xs font-black uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
                     Company
                   </th>
+
                   <th class="px-5 py-4 text-xs font-black uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
                     Source
                   </th>
+
                   <th class="px-5 py-4 text-xs font-black uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
                     Value
                   </th>
+
+                  <th class="px-5 py-4 text-xs font-black uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+                    Owner
+                  </th>
+
+                  <th class="px-5 py-4 text-xs font-black uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+                    Urgency
+                  </th>
+
                   <th class="px-5 py-4 text-xs font-black uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
                     Status
                   </th>
+
                   <th class="px-5 py-4 text-xs font-black uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
                     Action
                   </th>
@@ -333,8 +356,8 @@
             </table>
           </div>
 
-          <!-- Mobile Cards -->
-          <div id="leadCardGrid" class="mt-6 grid gap-4 lg:hidden"></div>
+          <!-- Mobile and Tablet Cards -->
+          <div id="leadCardGrid" class="mt-6 grid gap-4 xl:hidden"></div>
 
           <p id="emptyLeadState" class="mt-6 hidden rounded-3xl bg-[var(--color-surface-muted)] p-6 text-center font-bold text-[var(--color-text-muted)]">
             No leads match your search or selected status.
@@ -350,11 +373,11 @@
     class="fixed inset-0 z-50 hidden items-center justify-center bg-[rgba(16,43,60,0.62)] p-4"
     aria-hidden="true"
   >
-    <div class="w-full max-w-xl rounded-[2rem] bg-white p-6 shadow-2xl">
+    <div class="w-full max-w-2xl rounded-[2rem] bg-white p-6 shadow-2xl">
       <div class="flex items-start justify-between gap-4">
         <div>
           <p class="text-sm font-black uppercase tracking-[0.22em] text-[var(--color-accent-hover)]">
-            Lead detail
+            Lead business detail
           </p>
 
           <h2 id="modalLeadName" class="mt-2 text-3xl font-black text-[var(--color-text)]">
@@ -375,7 +398,7 @@
         </button>
       </div>
 
-      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div class="rounded-2xl bg-[var(--color-surface-muted)] p-4">
           <p class="text-sm font-bold text-[var(--color-text-muted)]">Deal value</p>
           <p id="modalLeadValue" class="mt-2 text-2xl font-black text-[var(--color-text)]">$0</p>
@@ -383,19 +406,41 @@
 
         <div class="rounded-2xl bg-[var(--color-surface-muted)] p-4">
           <p class="text-sm font-bold text-[var(--color-text-muted)]">Lead source</p>
-          <p id="modalLeadSource" class="mt-2 text-2xl font-black text-[var(--color-text)]">Source</p>
+          <p id="modalLeadSource" class="mt-2 text-lg font-black text-[var(--color-text)]">Source</p>
+        </div>
+
+        <div class="rounded-2xl bg-[var(--color-surface-muted)] p-4">
+          <p class="text-sm font-bold text-[var(--color-text-muted)]">Segment</p>
+          <p id="modalLeadSegment" class="mt-2 text-lg font-black text-[var(--color-text)]">Segment</p>
+        </div>
+      </div>
+
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl bg-[var(--color-surface-muted)] p-4">
+          <p class="text-sm font-bold text-[var(--color-text-muted)]">Assigned sales rep</p>
+          <p id="modalLeadOwner" class="mt-2 font-black text-[var(--color-text)]">Owner</p>
+        </div>
+
+        <div class="rounded-2xl bg-[var(--color-surface-muted)] p-4">
+          <p class="text-sm font-bold text-[var(--color-text-muted)]">Status and urgency</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <span id="modalLeadStatus"></span>
+            <span id="modalLeadUrgency"></span>
+          </div>
         </div>
       </div>
 
       <div class="mt-4 rounded-2xl bg-[var(--color-surface-muted)] p-4">
-        <p class="text-sm font-bold text-[var(--color-text-muted)]">Status</p>
-        <p id="modalLeadStatus" class="mt-2 inline-flex"></p>
+        <p class="text-sm font-bold text-[var(--color-text-muted)]">Next sales action</p>
+        <p id="modalLeadAction" class="mt-2 leading-7 text-[var(--color-text)]">
+          Next action goes here.
+        </p>
       </div>
 
       <div class="mt-4 rounded-2xl bg-[var(--color-surface-muted)] p-4">
-        <p class="text-sm font-bold text-[var(--color-text-muted)]">Next action</p>
-        <p id="modalLeadAction" class="mt-2 leading-7 text-[var(--color-text)]">
-          Next action goes here.
+        <p class="text-sm font-bold text-[var(--color-text-muted)]">Business impact</p>
+        <p id="modalLeadImpact" class="mt-2 leading-7 text-[var(--color-text)]">
+          Business impact goes here.
         </p>
       </div>
 
